@@ -64,7 +64,9 @@ export function HeroLens() {
       const sweepAt = (now: number): Pt | null => {
         if (!sweep) return null;
         const seg = 700;
-        const t = now - sweep.t0;
+        // rAF timestamps are frame-start times and can precede t0 (taken with
+        // performance.now() a moment later): clamp, or the index goes to -1.
+        const t = Math.max(0, now - sweep.t0);
         const i = Math.floor(t / seg);
         if (i >= sweep.path.length - 1) {
           sweep = null;

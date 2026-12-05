@@ -1,7 +1,5 @@
-import Image from "next/image";
-
 import { StatementScrub } from "@/features/statement-scrub";
-import { experience, heroRoles, stats } from "@/shared/config/portfolio-content";
+import { heroRoles, stats } from "@/shared/config/portfolio-content";
 
 /** The tech strip that used to scroll on its own; now it moves only with scroll. */
 const MARQUEE_ITEMS = [
@@ -17,12 +15,11 @@ const MARQUEE_ITEMS = [
 ];
 
 /**
- * One confident marker stroke, drawn by scroll: a hand-drawn loop that circles
- * the plate the way an editor circles the thing that matters, overshooting its
- * own start. viewBox 0 0 1200 700; the plate sits roughly in 300–900 × 160–540.
+ * One confident marker stroke, drawn by scroll: a long underline that sweeps
+ * under the moving type and whips back at the end. viewBox 0 0 1200 160.
  */
 const STROKE =
-  "M262 214 C392 104 842 92 968 214 C1084 326 1018 548 804 598 C566 652 248 626 182 474 C124 338 254 176 530 146 C668 132 800 142 902 176";
+  "M24 110 C268 84 628 62 1004 58 C1084 57 1152 61 1180 68 C1098 82 978 98 858 120";
 
 function Line({ items, className, dir }: { items: readonly string[]; className: string; dir: 1 | -1 }) {
   // Rendered twice so a scroll-driven shift never exposes an empty edge.
@@ -44,7 +41,6 @@ function Line({ items, className, dir }: { items: readonly string[]; className: 
 }
 
 export function PortfolioStatement() {
-  const plate = experience[0].product?.images[0];
   return (
     <section className="statement" id="statement" data-tone="inverse">
       <div className="st-stage" data-st-stage>
@@ -52,21 +48,10 @@ export function PortfolioStatement() {
           <div className="st-lines" aria-hidden>
             <Line items={MARQUEE_ITEMS} className="st-line--serif" dir={1} />
             <Line items={heroRoles} className="st-line--sans" dir={-1} />
+            <svg className="st-stroke" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid meet">
+              <path d={STROKE} pathLength={1} data-st-stroke />
+            </svg>
           </div>
-          {plate ? (
-            <figure className="st-plate" data-st-plate>
-              <Image
-                src={plate}
-                alt="MeetReferral, one of the two products built solo at Alien Lab"
-                width={1440}
-                height={900}
-                sizes="(min-width: 1024px) 52vw, 92vw"
-              />
-            </figure>
-          ) : null}
-          <svg className="st-stroke" viewBox="0 0 1200 700" aria-hidden preserveAspectRatio="xMidYMid meet">
-            <path d={STROKE} pathLength={1} data-st-stroke />
-          </svg>
         </div>
       </div>
 

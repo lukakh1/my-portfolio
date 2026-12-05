@@ -11,13 +11,12 @@ import {
 
 /**
  * Drives the statement section, all of it tied to scroll position:
- *  - the two type lines cross in opposite directions behind the plate,
- *  - the plate grows from .62 to full size,
- *  - the accent stroke draws itself,
+ *  - the two type lines cross in opposite directions,
+ *  - the accent stroke draws itself around the crossing,
  *  - the paragraph's words go from faint to full as it passes,
  *  - the stats count up once when they first enter (any motion-allowed mode).
- * Without full motion the section is static: lines in place, plate full size,
- * stroke drawn, text solid.
+ * Without full motion the section is static: lines in place, stroke drawn,
+ * text solid.
  */
 export function StatementScrub() {
   useEffect(() => {
@@ -28,7 +27,6 @@ export function StatementScrub() {
     const mm = gsap.matchMedia();
     mm.add(FULL_MOTION_QUERY, () => {
       const lines = stage.querySelectorAll<HTMLElement>("[data-st-line]");
-      const plate = stage.querySelector<HTMLElement>("[data-st-plate]");
       const stroke = stage.querySelector<SVGPathElement>("[data-st-stroke]");
 
       const tl = gsap.timeline({
@@ -39,8 +37,9 @@ export function StatementScrub() {
         const dir = Number(line.dataset.stLine) || 1;
         tl.fromTo(line, { xPercent: dir > 0 ? 0 : -25 }, { xPercent: dir > 0 ? -25 : 0 }, 0);
       });
-      if (plate) tl.fromTo(plate, { scale: 0.62 }, { scale: 1, duration: 0.8 }, 0);
-      if (stroke) tl.fromTo(stroke, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6 }, 0.3);
+      // 1.02, not 1: at exactly 1 the zero-length dash end sits on the path's
+      // first point and its round cap paints a dot before drawing starts.
+      if (stroke) tl.fromTo(stroke, { strokeDashoffset: 1.02 }, { strokeDashoffset: 0, duration: 0.6 }, 0.25);
 
       const split = SplitText.create(text, { type: "words", wordsClass: "st-word" });
       gsap.fromTo(

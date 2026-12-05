@@ -53,3 +53,10 @@ Deviations from PLAN.md:
 - Phone frame is a solid top bar (transparent corner UI over content was illegible at 390px).
 - Touch/narrow with JS shows two bullets per role; the rest are in the detail sheet. JS off still shows everything.
 - `scripts/redesign/` is kept until Luka approves the branch (the plan deletes it in Phase 4); delete it in the merge commit.
+
+## Follow-up (2026-12-05)
+
+- Luka asked to remove the MeetReferral screenshot from the statement section. The plate is gone; with nothing to circle, the loop read as random, so the stroke is now a marker underline that sweeps under the moving grotesk line and whips back (viewBox 0 0 1200 160). Stage shortened to 170svh.
+- Fixed: a dot appeared at the stroke start before drawing (round cap on a zero-length dash at offset 1). Dash pattern is now `1 1.1` and the hidden offset `1.02`.
+- Fixed: the hero lens's teaching sweep could index `path[-1]` when a rAF timestamp preceded the sweep start (page error "reading 'x'"); time is clamped to ≥ 0.
+- Phones: the statement stage is a block layout (centre alignment was shrink-wrapping the lines box to ~6000px and scaling the stroke with it).
