@@ -1,143 +1,112 @@
-import { PhysicsText } from "@/features/physics-text";
-import {
-  experience,
-  type ExperienceEntry,
-} from "@/shared/config/portfolio-content";
+import Image from "next/image";
 
-function Bullet({
-  item,
-}: {
-  item: string | { strong: string; rest: string };
-}) {
-  if (typeof item === "string") {
-    return <li>{item}</li>;
-  }
+import { ExperienceGallery } from "@/features/experience-gallery";
+import { experience, type ExperienceEntry } from "@/shared/config/portfolio-content";
+import { IconArrowNE } from "@/shared/ui/icons";
+import { SectionHead } from "@/shared/ui/SectionHead";
+
+function Bullet({ item }: { item: ExperienceEntry["bullets"][number] }) {
+  if (typeof item === "string") return <li>{item}</li>;
   return (
     <li>
-      <strong style={{ color: "var(--ink)" }}>{item.strong}</strong>
+      <strong>{item.strong}</strong>
       {item.rest}
     </li>
   );
 }
 
-const REVEAL_DELAY_INDICES = new Set([1, 2, 4, 6]);
-
-function TimelineItem({
-  entry,
-  index,
-}: {
-  entry: ExperienceEntry;
-  index: number;
-}) {
-  const revealDelay = REVEAL_DELAY_INDICES.has(index) ? "1" : undefined;
-  const className = ["tl-item", "reveal", entry.current ? "current" : ""]
-    .filter(Boolean)
-    .join(" ");
+function Plate({ entry, index }: { entry: ExperienceEntry; index: number }) {
   const product = entry.product;
-
-  /**
-   * Phones show only the first two bullets — the cards were 876px tall on a
-   * 390px screen, which is most of a viewport per job. The rest are not lost:
-   * the modal lists every bullet, and the CTA below says how many are waiting.
-   * Only ever applied to cards that HAVE a modal to hold the remainder.
-   */
-  const hiddenBullets = product ? Math.max(0, entry.bullets.length - 2) : 0;
-
+  const shots = product?.images.slice(0, 2) ?? [];
   return (
-    <li className={className} data-delay={revealDelay}>
-      <span className="tl-dot" />
-      {/* The card keeps [data-exp] so a click anywhere on it still opens the
-          modal, but it is no longer a fake button: it contains an <h3> and a
-          <ul>, which a real <button> may not. The keyboard affordance is the
-          real button rendered in place of .tl-hint below. */}
-      <div className="tl-card" data-exp={product ? entry.id : undefined}>
-        <div className="tl-card-inner">
-          <div className="tl-card-face tl-card-front">
-            <div className="tl-meta">
-              {entry.badge ? (
-                <span className="tl-badge">{entry.badge}</span>
-              ) : null}
-              <span className="tl-date">{entry.date}</span>
-            </div>
-            <h3>{entry.title}</h3>
-            <div className="tl-company">
-              <span className="org">{entry.companyAccent}</span>
-              {entry.companySuffix}
-            </div>
-            <ul className="tl-list">
-              {entry.bullets.map((b, i) => (
-                <Bullet
-                  key={
-                    typeof b === "string"
-                      ? `${entry.id}-${i}`
-                      : `${entry.id}-${b.strong}`
-                  }
-                  item={b}
+    <li className="xp-plate" data-xp-plate>
+      <article className="xp-card" aria-labelledby={`xp-${entry.id}`}>
+        <header className="xp-head t-mono">
+          <span className="xp-num t-serif" aria-hidden>
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="xp-date">{entry.date}</span>
+          {entry.badge ? <span className="xp-badge">{entry.badge}</span> : null}
+          {product ? <span className="xp-product">{product.name}</span> : null}
+        </header>
+
+        <h3 className="xp-company" id={`xp-${entry.id}`}>
+          <span className="xp-org">{entry.companyAccent}</span>
+          <span className="xp-suffix">{entry.companySuffix}</span>
+        </h3>
+        <p className="xp-role">{entry.title}</p>
+
+        {shots.length ? (
+          <div className="xp-shots">
+            {shots.map((src, i) => (
+              <figure key={src} className={`xp-shot xp-shot--${i}`}>
+                <Image
+                  src={src}
+                  alt={`${product?.name} screenshot ${i + 1}`}
+                  width={1440}
+                  height={900}
+                  sizes={i === 0 ? "(min-width: 1024px) 44vw, 88vw" : "(min-width: 1024px) 22vw, 88vw"}
                 />
-              ))}
-            </ul>
-            {product ? (
-              /* Two labels, swapped in CSS by pointer type rather than by JS:
-                 "Hover to preview" is a lie on a touch device, and picking the
-                 wording at runtime would mean a hydration mismatch. */
-              <button
-                type="button"
-                className="tl-hint tl-open"
-                data-exp={entry.id}
-                aria-label={`Open ${product.name} details — ${entry.title} at ${entry.companyAccent}`}
-              >
-                <span className="tl-hint-hover" aria-hidden>
-                  Hover to preview · click for details →
-                </span>
-                <span className="tl-hint-tap" aria-hidden>
-                  {hiddenBullets > 0
-                    ? `Tap for details · +${hiddenBullets} more →`
-                    : "Tap for details →"}
-                </span>
-              </button>
-            ) : null}
+              </figure>
+            ))}
           </div>
-          {product ? (
-            <div className="tl-card-face tl-card-back" aria-hidden>
-              <img
-                src={product.images[0]}
-                alt={`${product.name} preview`}
-                loading="lazy"
-                width={1440}
-                height={900}
-              />
-              <div className="tl-back-overlay">
-                <span className="tl-back-name">{product.name}</span>
-                <span className="tl-back-cta">View details →</span>
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </div>
+        ) : null}
+
+        <ul className="xp-bullets">
+          {entry.bullets.map((b, i) => (
+            <Bullet key={`${entry.id}-${i}`} item={b} />
+          ))}
+        </ul>
+        {product ? <p className="xp-blurb fg-2">{product.blurb}</p> : null}
+
+        {product ? (
+          <button
+            type="button"
+            className="btn xp-open"
+            data-exp={entry.id}
+            aria-label={`View details: ${product.name}, ${entry.title} at ${entry.companyAccent}`}
+          >
+            View details
+            <IconArrowNE />
+          </button>
+        ) : null}
+      </article>
     </li>
   );
 }
 
+/**
+ * The server-rendered list is the source of truth (every bullet and blurb, no
+ * JS needed). In full-motion desktop mode the same markup becomes a sticky
+ * horizontal gallery scrubbed by vertical scroll (ExperienceGallery).
+ */
 export function PortfolioExperience() {
   return (
-    <section id="experience">
-      <div className="container">
-        <div className="section-head">
-          <div className="eyebrow reveal">Experience · 02</div>
-          <h2 className="reveal" data-delay="1">
-            <PhysicsText lines={[{ text: "Where I’ve worked." }]} />
-          </h2>
-          <p className="sub reveal" data-delay="2">
-            Six teams since 2019 — mobile apps first, full-stack products now.
-          </p>
+    <section className="xp" id="experience" data-tone="base">
+      <div className="xp-pin" data-xp-pin>
+        <div className="xp-viewport">
+          <div className="xp-track wrap" data-xp-track>
+            <div className="xp-intro">
+              <SectionHead
+                id="experience"
+                label="Experience"
+                title={
+                  <>
+                    Where I’ve <em>worked.</em>
+                  </>
+                }
+                sub="Six teams since 2019 — mobile apps first, full-stack products now."
+              />
+            </div>
+            <ol className="xp-list">
+              {experience.map((entry, i) => (
+                <Plate key={entry.id} entry={entry} index={i} />
+              ))}
+            </ol>
+          </div>
         </div>
-
-        <ol className="timeline" id="timeline">
-          {experience.map((entry, index) => (
-            <TimelineItem key={entry.id} entry={entry} index={index} />
-          ))}
-        </ol>
       </div>
+      <ExperienceGallery />
     </section>
   );
 }

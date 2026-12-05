@@ -1,21 +1,20 @@
 import { FooterYear } from "@/features/footer-year";
 
-export function PortfolioFooter() {
+/** Shared by both routes. The surname returns, giant and cropped by the edge. */
+export function PortfolioFooter({ backHref = "#top" }: { backHref?: string }) {
   return (
-    <footer>
-      <div className="container foot-telemetry" aria-hidden>
-        <span>● Signal nominal</span>
-        <span>End of transmission</span>
-        <span>41.72°N 44.78°E</span>
-      </div>
-      <div className="container foot-inner">
-        <div>
+    <footer className="ft" data-tone="accent">
+      <div className="ft-row wrap t-mono">
+        <p>
           © <FooterYear /> Luka Khimshiashvili — built with Next.js, React, and
           TypeScript.
-        </div>
-        <div className="foot-right">
-          <a href="#top">Back to top ↑</a>
-        </div>
+        </p>
+        <a className="link" href={backHref}>
+          Back to top
+        </a>
+      </div>
+      <div className="ft-mark-wrap" aria-hidden>
+        <p className="ft-mark">Khimshiashvili</p>
       </div>
     </footer>
   );

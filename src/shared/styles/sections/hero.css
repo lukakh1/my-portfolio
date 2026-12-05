@@ -1,0 +1,403 @@
+/* hero — typographic lockup + the blueprint revealed by the lens. */
+
+.hero {
+  --em-last: 6.99; /* "KHIMSHIASHVILI", Archivo 900 / wdth 72 / -0.005em = 6.982em (measure.mjs) */
+  --lens-r: clamp(56px, 11vw, 170px); /* mirrors headRadius() in HeroLens.tsx */
+  --rest-x: 66%; /* mirror REST_X / REST_Y in HeroLens.tsx */
+  --rest-y: 80%;
+  --stage-pad: clamp(24px, 4vh, 56px);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: calc(var(--frame-top) + clamp(20px, 3vh, 40px));
+  /* clear the frame's bottom chips (30px + inset) */
+  padding-bottom: calc(var(--margin) + 30px + clamp(16px, 2.4vh, 28px));
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  /* keep clear of the frame's right-hand controls */
+  padding-right: calc(var(--margin) + 0px);
+}
+
+.hero-meta {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 40px);
+  color: var(--t-fg-2);
+}
+
+/* ── the stage holds the real lockup and the blueprint in one box ───── */
+
+.hero-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: end;
+  padding-top: var(--stage-pad);
+  padding-bottom: 4px;
+}
+
+.hero-lockup {
+  container-type: inline-size;
+  position: relative;
+}
+
+.hero-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-first {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(100cqi / var(--em-last) * 1.7);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  margin-bottom: -0.05em;
+  padding-left: 0.02em;
+}
+
+.hero-last {
+  display: block;
+  width: 100%;
+  font-size: calc(100cqi / var(--em-last));
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.8;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* the entrance mask: hides only what is below the line box */
+  clip-path: inset(-0.6em -2em 0 -2em);
+}
+
+.hero-last-in {
+  display: block;
+}
+
+/* Font gate: never paint the name in a fallback face. */
+html[data-fonts="loading"] .hero-lockup {
+  visibility: hidden;
+}
+
+/* Entrance (transitions between two states, so nothing keeps running). */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] .hero-last-in {
+    transform: translateY(105%);
+    transition: transform 1.2s var(--ease) 0.1s;
+  }
+  html[data-js] .hero-first {
+    opacity: 0;
+    transform: translateY(0.25em);
+    transition:
+      opacity 0.9s var(--ease) 0.5s,
+      transform 1.1s var(--ease) 0.5s;
+  }
+  html[data-js][data-fonts="ready"] .hero-last-in,
+  html[data-js][data-fonts="ready"] .hero-first {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── foot: rule, roles, CTAs ─────────────────────────────────────────── */
+
+.hero-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: clamp(16px, 2.4vh, 28px);
+}
+
+.hero-rule {
+  grid-column: 1 / -1;
+}
+
+.hero-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  color: var(--t-fg-2);
+}
+
+.hero-roles li + li::before {
+  content: "/";
+  margin: 0 0.9em;
+  color: var(--t-line-strong);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── blueprint ───────────────────────────────────────────────────────── */
+
+.hero-bp {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-items: end;
+  padding: var(--stage-pad) var(--margin) 4px;
+  background-color: var(--t-bg);
+  color: var(--t-accent);
+  pointer-events: none;
+  user-select: none;
+  clip-path: circle(var(--lens-r) at var(--rest-x) var(--rest-y));
+}
+
+.hero-bp-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb, var(--t-accent) 16%, transparent);
+}
+
+.hero-bp .hero-name {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--t-accent);
+}
+
+.hero-bp .hero-last {
+  clip-path: inset(-0.6em -2em -0.4em -2em);
+}
+
+/* construction lines: zero-width inline boxes sitting on the baseline, whose
+   height is 1cap / 1ex / 0 — their top edge is the line we draw */
+.bp-m {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  vertical-align: baseline;
+  /* the outlined name sets color: transparent; the marks need a real colour */
+  color: var(--t-accent);
+  -webkit-text-stroke: 0;
+}
+
+.bp-m--cap {
+  height: 1cap;
+}
+
+.bp-m--x {
+  height: 1ex;
+}
+
+.bp-m--base {
+  height: 0;
+}
+
+.bp-m::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--margin));
+  width: calc(100cqi + 2 * var(--margin));
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.55;
+}
+
+.bp-m::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqi;
+  transform: translateY(-100%);
+  padding-bottom: 3px;
+  text-align: right;
+  font-family: var(--f-mono);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  font-stretch: normal;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: currentColor;
+}
+
+.bp-m--x::after {
+  text-align: left;
+  left: 0;
+}
+
+/* glyph boundary ticks under the baseline */
+.bp-g {
+  position: relative;
+}
+
+.bp-g::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.06em;
+  width: 1px;
+  height: 0.14em;
+  background-color: var(--t-accent);
+}
+
+.bp-dim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 18px);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 7px;
+  border-top: 1px solid currentColor;
+}
+
+.bp-dim::before,
+.bp-dim::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 1px;
+  height: 11px;
+  background-color: currentColor;
+}
+
+.bp-dim::before {
+  left: 0;
+}
+
+.bp-dim::after {
+  right: 0;
+}
+
+.bp-fig {
+  position: absolute;
+  top: 16px;
+  left: var(--margin);
+}
+
+.bp-notes {
+  position: absolute;
+  top: calc(16px + 3em);
+  left: var(--margin);
+  right: var(--margin);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.bp-notes li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid currentColor;
+}
+
+.bp-note-k {
+  opacity: 0.65;
+}
+
+.bp-stats {
+  position: absolute;
+  right: var(--margin);
+  top: 38%;
+  display: grid;
+  gap: 10px;
+  text-align: right;
+}
+
+.bp-stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-stat-v {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 28px;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+}
+
+.bp-reg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+}
+
+.bp-reg::before,
+.bp-reg::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+}
+
+.bp-reg::before {
+  left: 7px;
+  top: 0;
+  width: 1px;
+  height: 15px;
+}
+
+.bp-reg::after {
+  top: 7px;
+  left: 0;
+  width: 15px;
+  height: 1px;
+}
+
+.bp-reg--tl { top: 10px; left: 10px; }
+.bp-reg--tr { top: 10px; right: 10px; }
+.bp-reg--bl { bottom: 10px; left: 10px; }
+.bp-reg--br { bottom: 10px; right: 10px; }
+
+/* ── small screens ───────────────────────────────────────────────────── */
+
+@media (max-width: 899px) {
+  .hero-top {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-meta {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .hero-foot {
+    grid-template-columns: 1fr;
+  }
+  .bp-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bp-stats {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    /* static loupe over the end of the surname */
+    --rest-x: 74%;
+    --rest-y: calc(100% - 28px);
+    min-height: 92svh;
+    padding-top: calc(64px + 24px);
+    padding-bottom: 28px;
+  }
+  .hero-first {
+    font-size: calc(100cqi / var(--em-last) * 2.6);
+    margin-bottom: -0.02em;
+  }
+  .bp-notes,
+  .bp-fig,
+  .bp-dim {
+    display: none;
+  }
+}

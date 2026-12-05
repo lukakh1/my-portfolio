@@ -1,0 +1,120 @@
+/* menu — full-screen overlay, inverse tone. Opens with a downward wipe. */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding-block: var(--margin) calc(var(--margin) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.7s var(--ease-io);
+}
+
+.menu[data-open] {
+  clip-path: inset(0);
+}
+
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+}
+
+.menu-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: 32px;
+}
+
+.menu-nav ol {
+  width: 100%;
+  border-top: 1px solid var(--t-line);
+}
+
+.menu-nav li {
+  border-bottom: 1px solid var(--t-line);
+}
+
+.menu-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(6px, 1vw, 14px) 0;
+}
+
+.menu-num {
+  width: 3ch;
+  flex: none;
+  color: var(--t-fg-2);
+}
+
+.menu-label {
+  font-size: clamp(2.25rem, 6.2vh, 5.5rem);
+  font-weight: 850;
+  font-stretch: 80%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition:
+    transform 0.5s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.menu-nav a:hover .menu-label,
+.menu-nav a:focus-visible .menu-label {
+  transform: translateX(12px);
+  color: var(--t-accent);
+}
+
+/* staggered rise for the links while the overlay opens */
+@media (prefers-reduced-motion: no-preference) {
+  .menu .menu-nav li {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.8s var(--ease);
+  }
+  .menu[data-open] .menu-nav li {
+    opacity: 1;
+    transform: none;
+  }
+  .menu[data-open] .menu-nav li:nth-child(2) { transition-delay: 0.04s; }
+  .menu[data-open] .menu-nav li:nth-child(3) { transition-delay: 0.08s; }
+  .menu[data-open] .menu-nav li:nth-child(4) { transition-delay: 0.12s; }
+  .menu[data-open] .menu-nav li:nth-child(5) { transition-delay: 0.16s; }
+  .menu[data-open] .menu-nav li:nth-child(6) { transition-delay: 0.2s; }
+  .menu[data-open] .menu-nav li:nth-child(7) { transition-delay: 0.24s; }
+}
+
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-email {
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+html[data-menu-open] .frame-top {
+  /* the overlay covers the page: the frame above it matches the overlay */
+  visibility: hidden;
+}
+
+@media (max-width: 767px) {
+  .menu-email {
+    margin-left: 0;
+    flex-basis: 100%;
+    order: -1;
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,36 @@
+/* footer — continues the contact tone; the surname, giant, cropped by the
+   bottom edge of the page. */
+
+.ft {
+  position: relative;
+  overflow: hidden;
+}
+
+.ft-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 20px;
+  border-top: 1px solid var(--t-line);
+}
+
+.ft-mark-wrap {
+  container-type: inline-size;
+  margin-inline: var(--margin);
+}
+
+.ft-mark {
+  /* "KHIMSHIASHVILI", Archivo 900 / wdth 78 / -0.01em = 7.425em (measure.mjs) */
+  font-size: calc(100cqi / 7.43);
+  font-weight: 900;
+  font-stretch: 78%;
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  /* crop by the page edge: keep roughly the top three quarters of the caps */
+  height: 0.56em;
+  overflow: hidden;
+}

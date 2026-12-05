@@ -1,13 +1,14 @@
 "use client";
 
 import { gsap } from "gsap";
-import { Draggable } from "gsap/Draggable";
-import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
 // Register once per client; safe to import from any feature.
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin);
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  // Mobile URL-bar show/hide must not re-measure every trigger.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
-export { gsap, ScrollTrigger, Draggable, InertiaPlugin };
+export { gsap, ScrollTrigger, SplitText };

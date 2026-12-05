@@ -1,0 +1,97 @@
+/* Buttons and links. Radius 6px on buttons only; nothing else is rounded. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--t-line-strong);
+  border-radius: 6px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.btn:hover {
+  background-color: var(--t-fg);
+  border-color: var(--t-fg);
+  color: var(--t-bg);
+}
+
+.btn--solid {
+  background-color: var(--t-accent);
+  border-color: var(--t-accent);
+  color: var(--t-bg);
+}
+
+.btn--solid:hover {
+  background-color: var(--t-fg);
+  border-color: var(--t-fg);
+}
+
+.btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 0.45s var(--ease);
+}
+
+.btn:hover svg.ico-ne {
+  transform: translate(2px, -2px);
+}
+
+.btn:hover svg.ico-down {
+  transform: translateY(2px);
+}
+
+/* Copy-to-clipboard confirmation, shown without touching the label text. */
+.btn[data-copied] {
+  color: transparent;
+  position: relative;
+}
+
+.btn[data-copied]::after {
+  content: "Copied";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--t-bg);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--t-line-strong);
+  transition: text-decoration-color 0.3s var(--ease);
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.tags {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--t-fg-2);
+}
+
+.tags > span + span::before {
+  content: " / ";
+  color: var(--t-line-strong);
+}

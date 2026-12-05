@@ -1,0 +1,291 @@
+/* experience — a vertical list (the no-JS truth) that becomes a sticky
+   horizontal gallery in full-motion desktop mode. */
+
+.xp {
+  position: relative;
+}
+
+.xp-pin {
+  position: relative;
+}
+
+.xp-track {
+  padding-block: var(--section-pad);
+}
+
+.xp-list {
+  display: grid;
+  gap: clamp(64px, 8vw, 120px);
+}
+
+.xp-card {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--t-line);
+}
+
+.xp-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  color: var(--t-fg-2);
+}
+
+.xp-num {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--t-fg);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.xp-product {
+  margin-left: auto;
+  color: var(--t-fg);
+}
+
+.xp-badge {
+  padding: 3px 7px;
+  background-color: var(--t-accent);
+  color: var(--t-bg);
+  border-radius: 3px;
+}
+
+.xp-company {
+  grid-column: 1 / -1;
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  font-weight: 850;
+  font-stretch: 82%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.xp-suffix {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-stretch: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--t-fg-2);
+}
+
+.xp-role {
+  grid-column: 1 / -1;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  line-height: 1.1;
+}
+
+.xp-shots {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.xp-shot {
+  flex: none;
+  width: min(86%, 760px);
+  scroll-snap-align: start;
+  background-color: var(--t-surface);
+  overflow: hidden;
+}
+
+.xp-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.xp-bullets {
+  grid-column: 1 / 8;
+  display: grid;
+  gap: 10px;
+}
+
+.xp-bullets li {
+  position: relative;
+  padding-left: 22px;
+  max-width: 62ch;
+}
+
+.xp-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 10px;
+  height: 1px;
+  background-color: var(--t-fg-2);
+}
+
+.xp-bullets strong {
+  font-weight: 650;
+}
+
+.xp-blurb {
+  grid-column: 8 / -1;
+  max-width: 44ch;
+  font-size: 0.95rem;
+}
+
+.xp-open {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 899px) {
+  .xp-bullets,
+  .xp-blurb {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Touch / narrow with JS: two bullets per role, the rest live in the sheet
+   ("View details"). Without JS every bullet and blurb stays on the page. */
+@media (max-width: 1023px), (hover: none) {
+  html[data-js] .xp-bullets li:nth-child(n + 3),
+  html[data-js] .xp-blurb {
+    display: none;
+  }
+}
+
+/* ── full motion: sticky horizontal gallery ──────────────────────────── */
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-js] .xp-pin {
+    /* exact value set by ExperienceGallery; the fallback is a close estimate */
+    height: calc(100svh + var(--xp-travel, 330vw));
+  }
+
+  html[data-js] .xp-viewport {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  html[data-js] .xp-track {
+    display: flex;
+    align-items: stretch;
+    gap: 4vw;
+    width: max-content;
+    height: 100%;
+    padding-block: calc(var(--frame-top) + 28px) calc(var(--margin) + 30px + 28px);
+    will-change: transform;
+  }
+
+  html[data-js] .xp-intro {
+    width: 34vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  html[data-js] .xp-intro .sec-head {
+    margin-bottom: 0;
+  }
+
+  html[data-js] .xp-intro .sec-sub {
+    grid-column: 1 / -1;
+  }
+
+  html[data-js] .xp-list {
+    display: flex;
+    gap: 4vw;
+  }
+
+  html[data-js] .xp-plate {
+    width: 56vw;
+    height: 100%;
+  }
+
+  html[data-js] .xp-card {
+    height: 100%;
+    grid-template-rows: auto auto auto 1fr auto;
+    align-content: stretch;
+    row-gap: 14px;
+  }
+
+  html[data-js] .xp-company {
+    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+  }
+
+  html[data-js] .xp-shots {
+    position: relative;
+    display: block;
+    overflow: visible;
+    min-height: 0;
+  }
+
+  html[data-js] .xp-shot {
+    position: absolute;
+    width: auto;
+    transition: filter 0.8s var(--ease);
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  html[data-js] .xp-shot--0 {
+    left: 0;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    max-width: 78%;
+  }
+
+  html[data-js] .xp-shot--1 {
+    right: 0;
+    bottom: 0;
+    height: 46%;
+    aspect-ratio: 16 / 10;
+    z-index: 1;
+    outline: 8px solid var(--t-bg);
+  }
+
+  html[data-js] .xp-shot img {
+    height: 100%;
+    width: 100%;
+  }
+
+  html[data-js] .xp-plate.is-active .xp-shot,
+  html[data-js] .xp-plate:hover .xp-shot {
+    filter: none;
+  }
+
+  html[data-js] .xp-bullets {
+    grid-column: 1 / 9;
+    align-self: end;
+  }
+
+  html[data-js] .xp-bullets li:not(:first-child),
+  html[data-js] .xp-blurb {
+    display: none;
+  }
+
+  html[data-js] .xp-bullets li {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  html[data-js] .xp-open {
+    grid-column: 10 / -1;
+    grid-row: 5;
+    justify-self: end;
+    align-self: end;
+  }
+}

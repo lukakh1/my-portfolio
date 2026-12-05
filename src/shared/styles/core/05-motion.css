@@ -1,0 +1,125 @@
+/*
+ * Motion rules.
+ *
+ * Content is visible by default. Hidden-before-reveal states exist only when
+ * (a) the boot script ran (html[data-js]) and (b) motion is allowed. If
+ * hydration never arrives, the watchdog shows everything after 3s.
+ *
+ * Every motion here is a transition between two states, never a looping
+ * animation: nothing moves unless the visitor scrolls, points, opens
+ * something, or an element is entering.
+ *
+ * Full-motion query (keep in sync with FULL_MOTION_QUERY in
+ * src/shared/lib/gsap/motion-prefs.ts):
+ *   (min-width: 1024px) and (hover: hover) and (pointer: fine)
+ *   and (prefers-reduced-motion: no-preference)
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] [data-reveal] {
+    transition-timing-function: var(--ease);
+    transition-duration: 0.9s;
+    transition-delay: calc(var(--d, 0) * 80ms);
+  }
+
+  html[data-js] [data-reveal="fade-up"]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  html[data-js] [data-reveal="fade-up"] {
+    transition-property: opacity, transform;
+  }
+
+  html[data-js] [data-reveal="rule"]:not(.is-in) {
+    transform: scaleX(0);
+  }
+  html[data-js] [data-reveal="rule"] {
+    transform-origin: left center;
+    transition-property: transform;
+    transition-duration: 1.2s;
+  }
+
+  /* Wipe: a solid block covers the text, then slides off to the right. */
+  html[data-js] [data-reveal="wipe"] {
+    position: relative;
+    display: inline-block;
+  }
+  html[data-js] [data-reveal="wipe"]::after {
+    content: "";
+    position: absolute;
+    inset: -0.04em -0.06em;
+    background-color: var(--t-accent);
+    transform-origin: right center;
+    transition: transform 0.9s var(--ease) calc(var(--d, 0) * 80ms + 0.15s);
+  }
+  html[data-js] [data-reveal="wipe"]:not(.is-in) {
+    color: transparent;
+  }
+  html[data-js] [data-reveal="wipe"].is-in {
+    transition: color 0s linear calc(var(--d, 0) * 80ms + 0.2s);
+  }
+  html[data-js] [data-reveal="wipe"].is-in::after {
+    transform: scaleX(0);
+  }
+
+  /* Lines: SplitText wraps each line in a mask; until it has, hide the block. */
+  html[data-js] [data-reveal="lines"]:not([data-split]) {
+    opacity: 0;
+  }
+  html[data-js] [data-reveal="lines"] .rv-line {
+    transform: translateY(108%);
+    transition: transform 1s var(--ease) calc(var(--d, 0) * 80ms + var(--i, 0) * 70ms);
+  }
+  html[data-js] [data-reveal="lines"].is-in .rv-line {
+    transform: none;
+  }
+
+  /* Instant: elements already above the viewport on a mid-page reload. */
+  html[data-js] [data-reveal].is-instant,
+  html[data-js] [data-reveal].is-instant::after,
+  html[data-js] [data-reveal].is-instant .rv-line {
+    transition: none !important;
+  }
+
+  /* Watchdog: the boot script ran but hydration never did. */
+  html[data-js]:not([data-hydrated]) [data-reveal] {
+    animation: reveal-watchdog 0.01s linear 3s forwards;
+  }
+  html[data-js]:not([data-hydrated]) [data-reveal]::after {
+    animation: reveal-watchdog-cover 0.01s linear 3s forwards;
+  }
+}
+
+@keyframes reveal-watchdog {
+  to {
+    opacity: 1;
+    transform: none;
+    color: inherit;
+  }
+}
+
+@keyframes reveal-watchdog-cover {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ── theme switch (View Transitions) ─────────────────────────────────── */
+
+html[data-theme-vt]::view-transition-old(root),
+html[data-theme-vt]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── reduced motion: kill every transition and smooth behaviour ──────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

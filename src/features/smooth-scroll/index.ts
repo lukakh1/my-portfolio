@@ -1,2 +1,7 @@
 export { SmoothScroll } from "./ui/SmoothScroll";
-export { lenisInstance } from "./lib/lenis-instance";
+export {
+  lenisInstance,
+  scrollToTarget,
+  lockPage,
+  unlockPage,
+} from "./lib/lenis-instance";

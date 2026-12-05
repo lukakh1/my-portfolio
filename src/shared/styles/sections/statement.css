@@ -1,0 +1,203 @@
+/* statement — inverse tone. Two type lines cross behind a plate, a stroke
+   draws across, then the big paragraph and the numbers. In full-motion mode
+   the stage is a tall section with a sticky viewport, scrubbed by scroll. */
+
+.statement {
+  position: relative;
+}
+
+.st-stage {
+  position: relative;
+}
+
+.st-sticky {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(100svh, 900px);
+  padding-block: calc(var(--frame-top) + 24px) var(--section-pad);
+  overflow: clip;
+}
+
+.st-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(4px, 1.4vh, 16px);
+  pointer-events: none;
+}
+
+.st-line {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.st-run {
+  display: flex;
+  flex: none;
+}
+
+.st-item {
+  padding-right: 0.5em;
+}
+
+.st-item::after {
+  content: "/";
+  padding-left: 0.5em;
+  opacity: 0.35;
+}
+
+.st-line--serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(3.5rem, 9.5vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--t-accent);
+  text-transform: uppercase;
+}
+
+.st-line--sans {
+  font-size: clamp(3.5rem, 9.5vw, 10rem);
+  font-weight: 850;
+  font-stretch: 82%;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  /* static offset so the two lines interleave; GSAP owns it in full motion */
+  translate: -25% 0;
+}
+
+.st-plate {
+  position: relative;
+  z-index: 1;
+  width: min(52vw, 880px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--t-surface);
+  will-change: transform;
+}
+
+.st-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-stroke {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: min(78vw, 1240px);
+  translate: -50% -50%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.st-stroke path {
+  fill: none;
+  stroke: var(--t-accent);
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* ── body: the paragraph + numbers ───────────────────────────────────── */
+
+.st-body {
+  padding-bottom: var(--section-pad);
+}
+
+.st-text {
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.6vw, 5.25rem);
+  font-weight: 800;
+  font-stretch: 84%;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: pretty;
+}
+
+.st-text em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: -0.02em;
+  color: var(--t-accent);
+}
+
+.st-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: clamp(80px, 10vw, 160px);
+  border-top: 1px solid var(--t-line);
+}
+
+.st-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 24px;
+}
+
+.st-num {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(4.5rem, 11vw, 11rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.st-label {
+  color: var(--t-fg-2);
+  max-width: 22ch;
+}
+
+/* ── full motion: tall stage with a sticky viewport ──────────────────── */
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-js] .st-stage {
+    height: 220svh;
+  }
+  html[data-js] .st-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    padding: 0;
+  }
+  html[data-js] .st-stroke path {
+    stroke-dashoffset: 1;
+  }
+  html[data-js] .st-line--sans {
+    translate: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .st-sticky {
+    min-height: 0;
+    padding-block: 96px 72px;
+  }
+  .st-line--serif,
+  .st-line--sans {
+    font-size: 3.25rem;
+  }
+  .st-stats {
+    grid-template-columns: 1fr;
+  }
+  .st-plate {
+    width: 88vw;
+  }
+}

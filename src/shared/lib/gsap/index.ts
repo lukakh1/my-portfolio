@@ -1,7 +1,8 @@
-export { gsap, ScrollTrigger, Draggable, InertiaPlugin } from "./register";
+export { gsap, ScrollTrigger, SplitText } from "./register";
 export {
+  FULL_MOTION_QUERY,
+  REDUCED_MOTION_QUERY,
   prefersReducedMotion,
   isTouchLike,
-  isSmallScreen,
   fullMotionOk,
 } from "./motion-prefs";
