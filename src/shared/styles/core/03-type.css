@@ -33,13 +33,6 @@
   color: var(--t-accent);
 }
 
-.h1-mega {
-  font-weight: 900;
-  line-height: 0.86;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-}
-
 .h2 {
   font-size: clamp(2.75rem, 7.4vw, 8rem);
   font-weight: 850;
