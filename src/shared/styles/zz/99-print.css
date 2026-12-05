@@ -1,0 +1,58 @@
+/*
+ * Print: the real print artefact is /resume.pdf. This only keeps a printed
+ * page readable — light palette, no frame or overlays, everything revealed,
+ * nothing sticky.
+ */
+@media print {
+  :root,
+  :root[data-theme],
+  [data-tone],
+  [data-over] {
+    --paper: #fff;
+    --paper-2: #eee;
+    --ink: #000;
+    --ink-2: #333;
+    --accent: #000;
+    --on-accent: #fff;
+    --paper-2-inv: #eee;
+    --ink-2-inv: #333;
+    --accent-inv: #000;
+    --t-bg: #fff;
+    --t-fg: #000;
+    --t-fg-2: #333;
+    --t-accent: #000;
+  }
+
+  .frame,
+  .menu,
+  .sheet,
+  .skip-link,
+  .hero-bp,
+  .st-lines,
+  .st-stroke,
+  .xp-open,
+  .ct-actions {
+    display: none !important;
+  }
+
+  [data-reveal],
+  [data-reveal] .rv-line {
+    opacity: 1 !important;
+    transform: none !important;
+    color: inherit !important;
+  }
+  [data-reveal]::after {
+    display: none !important;
+  }
+
+  * {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .sec {
+    padding-block: 24pt;
+    break-inside: avoid-page;
+  }
+}

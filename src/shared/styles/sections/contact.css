@@ -1,0 +1,113 @@
+/* contact — accent tone, domed top edge, the email set to fill the measure. */
+
+.ct {
+  position: relative;
+  min-height: 100svh;
+  padding-block: calc(var(--section-pad) * 0.9) clamp(56px, 6vw, 96px);
+  border-top-left-radius: 50% clamp(40px, 6vw, 110px);
+  border-top-right-radius: 50% clamp(40px, 6vw, 110px);
+}
+
+.ct-head {
+  row-gap: clamp(20px, 2.4vw, 36px);
+}
+
+.ct-head .h2 {
+  grid-column: 1 / -1;
+}
+
+.ct-head .sec-index,
+.ct-head .sec-sub {
+  color: var(--t-fg);
+}
+
+.ct-head .sec-index b {
+  color: var(--t-fg);
+}
+
+.ct-email-wrap {
+  container-type: inline-size;
+  margin-top: clamp(48px, 7vw, 112px);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--t-fg);
+}
+
+.ct-email {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  /* ≈0.408em per character at 800 / wdth 70 (measured 11.83em for the 29
+     characters of the default address); 0.43 leaves ~5% headroom for any
+     override set through NEXT_PUBLIC_CONTACT_EMAIL. */
+  font-size: calc(100cqi / (var(--chars, 29) * 0.43));
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity 0.3s var(--ease);
+}
+
+.ct-email:hover {
+  opacity: 0.72;
+}
+
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.ct .btn {
+  border-color: var(--t-fg);
+}
+
+.ct .ct-btn-solid {
+  background-color: var(--t-fg);
+  color: var(--t-bg);
+}
+
+.ct .ct-btn-solid:hover {
+  background-color: transparent;
+  color: var(--t-fg);
+}
+
+.ct .btn:hover {
+  background-color: var(--t-fg);
+  color: var(--t-bg);
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: clamp(56px, 7vw, 112px);
+  border-top: 1px solid var(--t-line);
+}
+
+.ct-item {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.ct-item dt {
+  opacity: 0.75;
+}
+
+.ct .link {
+  text-decoration-color: var(--t-line-strong);
+}
+
+@media (max-width: 899px) {
+  .ct-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .ct-grid {
+    grid-template-columns: 1fr;
+  }
+}

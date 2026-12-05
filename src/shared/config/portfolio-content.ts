@@ -39,25 +39,35 @@ export const urls = {
 
 export type NavLink = { href: string; label: string; className?: string };
 
+/** Page order: work first, biography later (Dec 2026 redesign). */
 export const navLinks: NavLink[] = [
-  { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#shipping", label: "How I ship" },
-  { href: "#projects", label: "Projects" },
+  { href: "#about", label: "About" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Get in touch", className: "nav-cta" },
 ];
 
+/** Every top-level section in render order; drives the frame's section index. */
 export const sectionIds = [
-  "about",
+  "hero",
+  "statement",
   "experience",
+  "projects",
   "skills",
   "shipping",
-  "projects",
+  "about",
   "education",
   "contact",
 ] as const;
+
+export type SectionId = (typeof sectionIds)[number];
+
+/** Two-digit position of a section, e.g. "03" — eyebrows derive from this. */
+export const sectionNumber = (id: SectionId) =>
+  String(sectionIds.indexOf(id) + 1).padStart(2, "0");
 
 export const heroRoles = [
   "Full-Stack Software Engineer",

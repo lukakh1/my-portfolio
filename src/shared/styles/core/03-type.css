@@ -1,0 +1,105 @@
+/*
+ * Archivo (variable wght + wdth) carries display and body; Bodoni Moda italic
+ * is the accent voice; JetBrains Mono is for labels only.
+ * Width is set with font-stretch, which next/font maps to the wdth axis.
+ */
+
+.t-mono {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.t-mono-sm {
+  font-size: 11px;
+}
+
+.t-serif,
+.h2 em,
+.h-accent {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.h2 em,
+.h-accent {
+  color: var(--t-accent);
+}
+
+.h2 {
+  font-size: clamp(2.75rem, 7.4vw, 8rem);
+  font-weight: 850;
+  font-stretch: 86%;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.h2 em {
+  /* Bodoni's italic caps sit visibly smaller than Archivo's at equal size. */
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+}
+
+.h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 800;
+  font-stretch: 90%;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.body-lg {
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  line-height: 1.45;
+}
+
+.fg-2 {
+  color: var(--t-fg-2);
+}
+
+/* ── section head: index, heading, subline ───────────────────────────── */
+
+.sec-head {
+  row-gap: clamp(20px, 2.4vw, 36px);
+  margin-bottom: clamp(56px, 7vw, 120px);
+}
+
+.sec-index {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.25em;
+  align-items: baseline;
+  color: var(--t-fg-2);
+}
+
+.sec-index b {
+  font-weight: 500;
+  color: var(--t-fg);
+}
+
+.sec-head .h2 {
+  grid-column: 1 / -1;
+  max-width: 14ch;
+}
+
+.sec-sub {
+  grid-column: 7 / -1;
+  max-width: 38ch;
+  color: var(--t-fg-2);
+}
+
+@media (max-width: 899px) {
+  .sec-sub {
+    grid-column: 1 / -1;
+  }
+}

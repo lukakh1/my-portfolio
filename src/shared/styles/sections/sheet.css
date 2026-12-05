@@ -1,0 +1,113 @@
+/* sheet — full-screen experience detail, inverse tone. Wipes up from the
+   bottom; the page behind is locked. */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  height: 100dvh;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.6s var(--ease-io);
+}
+
+.sheet[data-open] {
+  clip-path: inset(0);
+}
+
+.sheet-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(var(--margin) + env(safe-area-inset-bottom));
+}
+
+.sheet-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--margin) 16px;
+  background-color: var(--t-bg);
+}
+
+.sheet-head {
+  padding-block: clamp(24px, 5vh, 64px) clamp(32px, 5vh, 64px);
+  border-bottom: 1px solid var(--t-line);
+}
+
+.sheet-title {
+  font-size: clamp(2.75rem, 7vw, 7rem);
+  font-weight: 850;
+  font-stretch: 80%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.sheet-role {
+  margin-top: 16px;
+  color: var(--t-fg-2);
+}
+
+.sheet-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding-top: clamp(32px, 5vh, 56px);
+}
+
+.sheet-text {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+}
+
+.sheet-bullets {
+  display: grid;
+  gap: 12px;
+}
+
+.sheet-bullets li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.sheet-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 10px;
+  height: 1px;
+  background-color: var(--t-fg-2);
+}
+
+.sheet-bullets strong {
+  font-weight: 650;
+}
+
+.sheet-text .btn {
+  justify-self: start;
+}
+
+.sheet-shots {
+  display: grid;
+  gap: 16px;
+}
+
+.sheet-shot {
+  background-color: var(--t-surface);
+}
+
+.sheet-shot img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 899px) {
+  .sheet-cols {
+    grid-template-columns: 1fr;
+  }
+}

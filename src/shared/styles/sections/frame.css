@@ -1,0 +1,216 @@
+/* frame — the fixed corner UI. Each half reads the tone of the section under
+   it (data-over, set by FrameRuntime). The frame itself never takes pointer
+   events; only its controls do. */
+
+.frame {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.frame-top,
+.frame-bottom {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--t-fg);
+  transition: color 0.4s var(--ease);
+  /* The tone tokens are read here, but this element paints no background. */
+  background: none;
+}
+
+.frame-top {
+  top: var(--margin);
+  align-items: flex-start;
+}
+
+.frame-bottom {
+  bottom: var(--margin);
+  align-items: flex-end;
+}
+
+.frame a,
+.frame button,
+.frame-chip {
+  pointer-events: auto;
+}
+
+/* wordmark */
+.frame-mark {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.86;
+  padding: 2px 0;
+}
+
+.frame-mark-first {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.frame-mark-last {
+  font-size: 19px;
+  font-weight: 900;
+  font-stretch: 78%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.frame-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* square 44px controls */
+.frame-sq {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--t-line-strong);
+  border-radius: 6px;
+  color: var(--t-fg);
+  background-color: var(--t-bg);
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.frame-sq:hover {
+  background-color: var(--t-fg);
+  border-color: var(--t-fg);
+  color: var(--t-bg);
+}
+
+.frame-sq svg {
+  width: 18px;
+  height: 18px;
+}
+
+.frame-cta {
+  min-height: 44px;
+}
+
+/* theme icon: the filled half flips side with the theme */
+.theme-ico-half {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.5s var(--ease);
+}
+
+html[data-theme="dark"] .theme-ico-half {
+  transform: rotate(180deg);
+}
+
+/* burger: two bars that cross while the menu is open */
+.frame-burger {
+  position: relative;
+  width: 18px;
+  height: 10px;
+}
+
+.frame-burger i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: transform 0.45s var(--ease);
+}
+
+.frame-burger i:first-child {
+  top: 0;
+}
+
+.frame-burger i:last-child {
+  bottom: 0;
+  left: 6px;
+}
+
+/* bottom chips: small solid labels so they stay legible over any content */
+.frame-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 0 10px;
+  background-color: var(--t-bg);
+  border: 1px solid var(--t-line);
+  border-radius: 4px;
+  font-size: 11px;
+  transition:
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.frame-bottom {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.frame-index {
+  margin-left: auto;
+}
+
+.frame-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--t-accent);
+}
+
+.frame-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.frame-bar {
+  position: relative;
+  width: 56px;
+  height: 1px;
+  background-color: var(--t-line-strong);
+  overflow: hidden;
+}
+
+.frame-bar i {
+  position: absolute;
+  inset: 0;
+  background-color: var(--t-fg);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (max-width: 767px) {
+  .frame-cta,
+  .frame-theme,
+  .frame-bottom {
+    display: none;
+  }
+  /* On a phone the corner frame becomes a solid bar: content scrolling under a
+     transparent wordmark at this size is illegible. */
+  .frame-top {
+    top: 0;
+    left: 0;
+    right: 0;
+    align-items: center;
+    padding: 10px var(--margin);
+    background-color: var(--t-bg);
+    border-bottom: 1px solid var(--t-line);
+    transition:
+      color 0.4s var(--ease),
+      background-color 0.4s var(--ease);
+  }
+  .frame-mark-first {
+    font-size: 19px;
+  }
+  .frame-mark-last {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,176 @@
+/* projects — notched cards. The link is an unclipped wrapper (its focus ring
+   is never clipped); the outline is drawn by two layers sharing one polygon:
+   an outer layer in --t-line and an inner one inset by 1px in --t-bg. The tag
+   sits in the cut-out at the bottom-right, outside the shape. */
+
+.pj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.pj-card {
+  --tab-w: min(80%, 360px);
+  --tab-h: 40px;
+  --notch: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--tab-h)),
+    calc(100% - var(--tab-w) + var(--tab-h)) calc(100% - var(--tab-h)),
+    calc(100% - var(--tab-w)) 100%,
+    0 100%
+  );
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: clamp(340px, 28vw, 420px);
+}
+
+.pj-shape {
+  position: absolute;
+  inset: 0;
+  background-color: var(--t-line-strong);
+  clip-path: var(--notch);
+  transition: background-color 0.4s var(--ease);
+}
+
+.pj-inner {
+  position: absolute;
+  inset: 1px;
+  background-color: var(--t-bg);
+  clip-path: var(--notch);
+  overflow: hidden;
+}
+
+.pj-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--t-accent);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.6s var(--ease);
+}
+
+.pj-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 22px calc(var(--tab-h) + 22px);
+  transition: color 0.4s var(--ease);
+}
+
+.pj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: auto;
+  padding-bottom: 32px;
+}
+
+.pj-num {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.pj-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--t-line-strong);
+  border-radius: 6px;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.pj-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pj-title {
+  font-size: clamp(1.75rem, 2.6vw, 2.6rem);
+  font-weight: 850;
+  font-stretch: 82%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.pj-desc {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--t-fg-2);
+  margin-bottom: 18px;
+  transition: color 0.4s var(--ease);
+}
+
+.pj-tech {
+  transition: color 0.4s var(--ease);
+}
+
+.pj-tag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--tab-w) - var(--tab-h) / 2);
+  height: var(--tab-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-left: 12px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--t-fg-2);
+}
+
+/* hover (linked cards only): accent wipes up, text flips to the background */
+.pj-card.is-link:hover .pj-fill,
+.pj-card.is-link:focus-visible .pj-fill {
+  transform: scaleY(1);
+}
+
+.pj-card.is-link:hover .pj-shape,
+.pj-card.is-link:focus-visible .pj-shape {
+  background-color: var(--t-accent);
+}
+
+.pj-card.is-link:hover .pj-content,
+.pj-card.is-link:hover .pj-desc,
+.pj-card.is-link:hover .pj-tech,
+.pj-card.is-link:focus-visible .pj-content,
+.pj-card.is-link:focus-visible .pj-desc,
+.pj-card.is-link:focus-visible .pj-tech {
+  color: var(--t-bg);
+}
+
+.pj-card.is-link:hover .pj-arrow,
+.pj-card.is-link:focus-visible .pj-arrow {
+  transform: rotate(45deg);
+  border-color: currentColor;
+}
+
+.pj-card.is-link:hover .pj-tag {
+  color: var(--t-fg);
+}
+
+@media (max-width: 1099px) {
+  .pj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 679px) {
+  .pj-grid {
+    grid-template-columns: 1fr;
+  }
+  .pj-card {
+    --tab-w: 86%;
+    --tab-h: 48px;
+    min-height: 0;
+  }
+}

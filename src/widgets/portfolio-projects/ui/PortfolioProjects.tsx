@@ -1,97 +1,88 @@
-import { projects } from "@/shared/config/portfolio-content";
-import { PhysicsText } from "@/features/physics-text";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
-function ExternalIcon() {
+import { projects, type ProjectItem } from "@/shared/config/portfolio-content";
+import { IconArrowNE } from "@/shared/ui/icons";
+import { SectionHead } from "@/shared/ui/SectionHead";
+
+function CardBody({ proj, index }: { proj: ProjectItem; index: number }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M7 17 17 7" />
-      <path d="M7 7h10v10" />
-    </svg>
+    <>
+      <span className="pj-shape" aria-hidden>
+        <span className="pj-inner">
+          <span className="pj-fill" />
+        </span>
+      </span>
+      <span className="pj-content">
+        <span className="pj-top">
+          <span className="pj-num t-serif" aria-hidden>
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          {proj.href ? (
+            <span className="pj-arrow" aria-hidden>
+              <IconArrowNE />
+            </span>
+          ) : null}
+        </span>
+        <span className="pj-title">{proj.title}</span>
+        <span className="pj-desc">{proj.description}</span>
+        <span className="pj-tech tags">
+          {proj.pills.map((p) => (
+            <span key={p}>{p}</span>
+          ))}
+        </span>
+      </span>
+      <span className="pj-tag t-mono">{proj.tag}</span>
+    </>
   );
 }
 
-const DELAY_INDICES = new Set([1, 2, 4, 5]);
-
 export function PortfolioProjects() {
   return (
-    <section id="projects">
-      <div className="container">
-        <div className="section-head">
-          <div className="eyebrow reveal">Projects · 05</div>
-          <h2 className="reveal" data-delay="1">
-            <PhysicsText lines={[{ text: "Some things I’ve built." }]} />
-          </h2>
-          <p className="sub reveal" data-delay="2">
-            Products I built and shipped — most of them on my own.
-            <span className="proj-hint" aria-hidden>
-              {" "}
-              Drag them around, if you like.
-            </span>
-          </p>
-          <button className="btn tidy-btn" data-tidy hidden type="button">
-            Tidy up
-          </button>
-        </div>
-
-        <div className="proj-grid" id="projGrid">
+    <section className="pj sec" id="projects" data-tone="base">
+      <div className="wrap">
+        <SectionHead
+          id="projects"
+          label="Projects"
+          title={
+            <>
+              Some things I’ve <em>built.</em>
+            </>
+          }
+          sub="Products I built and shipped — most of them on my own."
+        />
+        <ul className="pj-grid">
           {projects.map((proj, index) => {
-            const delay = DELAY_INDICES.has(index) ? "1" : undefined;
-            const body = (
-              <>
-                <div className="proj-head">
-                  <span className="proj-tag">{proj.tag}</span>
+            let card: ReactNode;
+            // Coursework and unpublished work have no public URL: the card
+            // renders unlinked rather than shipping an anchor that goes
+            // nowhere. Internal routes (case studies) stay in the same tab.
+            if (!proj.href) {
+              card = (
+                <div className="pj-card">
+                  <CardBody proj={proj} index={index} />
                 </div>
-                <h3>{proj.title}</h3>
-                <p>{proj.description}</p>
-                <div className="proj-foot">
-                  <div className="pill-row">
-                    {proj.pills.map((p) => (
-                      <span key={p} className="pill">
-                        {p}
-                      </span>
-                    ))}
-                  </div>
-                  {proj.href ? (
-                    <span className="proj-link" aria-label="Open project">
-                      <ExternalIcon />
-                    </span>
-                  ) : null}
-                </div>
-              </>
-            );
-
-            // Coursework and unpublished work have no public URL. Rendering a
-            // plain <div> keeps the card in .proj-grid — and in the drag and
-            // glow features, which both query .proj — without shipping an
-            // anchor that goes nowhere.
-            // Internal routes (the case studies) must not open in a new tab.
-            const external = proj.href?.startsWith("http");
-            return proj.href ? (
-              <a
-                key={proj.href + proj.title}
-                className="proj reveal"
-                data-delay={delay}
-                href={proj.href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-              >
-                {body}
-              </a>
-            ) : (
-              <div key={proj.title} className="proj reveal" data-delay={delay}>
-                {body}
-              </div>
+              );
+            } else if (proj.href.startsWith("http")) {
+              card = (
+                <a className="pj-card is-link" href={proj.href} target="_blank" rel="noopener noreferrer">
+                  <CardBody proj={proj} index={index} />
+                </a>
+              );
+            } else {
+              card = (
+                <Link className="pj-card is-link" href={proj.href}>
+                  <CardBody proj={proj} index={index} />
+                </Link>
+              );
+            }
+            return (
+              <li key={proj.title} data-reveal="fade-up" data-delay={String(index % 3)}>
+                {card}
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -1,59 +1,37 @@
-import type { Metadata } from "next";
-import { Familjen_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next"
+import type { Metadata, Viewport } from "next";
+import { Archivo, Bodoni_Moda, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
+import { bootScript } from "@/features/theme";
 import { yearsShippingWord } from "@/shared/config/portfolio-content";
 
-// globals.css (Tailwind) first: its preflight lives in `@layer base`, and the
-// unlayered design system below must come after it in source order too, so the
-// intent is unambiguous no matter how layers evolve.
-import "./globals.css";
+import "lenis/dist/lenis.css";
 import "@/shared/styles/index.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const familjenGrotesk = Familjen_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
 /**
- * Keep on Truckin' FW — the 1970s display face, used ONLY at display sizes
- * (hero lockup, section h2s, marquee, footer mark). See ./fonts/README.md for
- * the licence and the exact subsetting command.
- *
- * Deliberately a NEW variable rather than repointing `--font-display`: that one
- * is bound to `h1,h2,h3,h4` globally, and the print stylesheet never resets
- * `font-family` — so repointing it would set the printed résumé header in
- * psychedelic type at 22pt, and would also hit `.stat .num`, `.brand` and
- * `.about-card .name`.
- *
- * `adjustFontFallback: "Arial"` makes Next synthesise a metric-matched fallback
- * face from the real file (size-adjust 105.72%, ascent 75.96%, descent 20.53%).
- * Don't hand-write those via `declarations` — that targets the real font's
- * @font-face, not the synthetic fallback, and desynchronises the two.
+ * Archivo carries display and body. Loaded with its width axis so condensed
+ * display caps (font-stretch ~62–90%) and normal-width body share one file.
  */
-const keepOnTruckin = localFont({
-  src: "./fonts/KeepOnTruckin-subset.woff2",
-  weight: "400",
-  style: "normal",
-  variable: "--font-groovy",
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
-  preload: true,
-  fallback: ["Familjen Grotesk", "Georgia", "serif"],
-  adjustFontFallback: "Arial",
+});
+
+/** Bodoni Moda italic — the accent voice. Optical-size axis for display cuts. */
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  style: "italic",
+  axes: ["opsz"],
+  variable: "--font-bodoni",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 const SITE_URL = "https://www.luria.life";
@@ -92,24 +70,19 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * Runs before first paint (inline, top of <body>): marks the document while the
- * display face is still loading so the hero lockup and section headings stay
- * hidden until the real glyphs are ready — otherwise the fallback flashes for a
- * frame and ghosts the first letter. `data-fonts` is an attribute React never
- * manages, so hydration won't clobber it.
- *
- * Waits on that ONE family, not `document.fonts.ready`. The latter is a
- * document-wide signal, so a slow Inter or JetBrains Mono response would hold
- * the hero name hostage over fonts it doesn't even use.
- *
- * `.then(r, r)` matters: `document.fonts.load()` REJECTS if the family name
- * matches no @font-face, and a rejection with no handler would leave the
- * headline invisible until the 1.2s timeout rescued it.
- */
-const GATE_FONT = JSON.stringify(`1em ${keepOnTruckin.style.fontFamily}`);
-const GATE_TEXT = JSON.stringify("Luka Khimshiashvili");
-const FONT_GATE = `(function(){var e=document.documentElement;e.setAttribute('data-fonts','loading');var d=0;function r(){if(d)return;d=1;e.setAttribute('data-fonts','ready')}try{if(document.fonts&&document.fonts.load){document.fonts.load(${GATE_FONT},${GATE_TEXT}).then(r,r);setTimeout(r,1200)}else{r()}}catch(_){r()}})();`;
+/** Browser chrome follows the OS until the theme toggle overrides both tags. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#efece4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
+  ],
+};
+
+/** Theme, data-js and the hero font gate — see features/theme/lib/boot-script. */
+const BOOT = bootScript(
+  [`900 1em ${archivo.style.fontFamily}`, `italic 1em ${bodoni.style.fontFamily}`],
+  "Luka Khimshiashvili",
+);
 
 export default function RootLayout({
   children,
@@ -119,14 +92,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${familjenGrotesk.variable} ${jetbrainsMono.variable} ${keepOnTruckin.variable}`}
-      // The pre-paint FONT_GATE script sets data-fonts on <html> before React
-      // hydrates; suppress the expected attribute mismatch (same pattern as
-      // theme scripts). Only affects this element's own attributes.
+      className={`${archivo.variable} ${bodoni.variable} ${mono.variable}`}
+      // The boot script sets data-theme / data-js / data-fonts on <html>
+      // before React hydrates; suppress that expected attribute mismatch.
+      // Only affects this element's own attributes.
       suppressHydrationWarning
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: FONT_GATE }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         {children}
         <Analytics />
       </body>
