@@ -29,13 +29,14 @@
   h1 { font-size: 19.5pt; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); line-height: 1.05; }
   .role { font-size: 10.4pt; font-weight: 600; color: var(--accent); margin-top: 2px; letter-spacing: -0.005em; }
   .contact { margin-top: 6px; font-size: 8.6pt; color: var(--mute); }
+  .contact a { color: inherit; }
   .contact span::after { content: " · "; color: var(--rule); }
   .contact span:last-child::after { content: ""; }
 
   /* ---- sections ---- */
   section { margin-top: 9px; }
   h2 {
-    font-size: 8.2pt; font-weight: 700; letter-spacing: 0.13em;
+    font-size: 8.2pt; font-weight: 700; letter-spacing: 0.07em; /* wider tracking made parsers read "E D U C AT I O N" */
     text-transform: uppercase; color: var(--ink);
     border-bottom: 1px solid var(--rule); padding-bottom: 3px; margin-bottom: 7px;
   }
@@ -47,6 +48,7 @@
   .jobline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .jobtitle { font-size: 10pt; font-weight: 600; color: var(--ink); letter-spacing: -0.005em; }
   .jobtitle .org { color: var(--accent); }
+  .jobtitle .kind { color: var(--mute); font-weight: 500; font-size: 9pt; }
   .dates { font-size: 8.5pt; color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .context { font-size: 8.8pt; color: var(--mute); margin: 1px 0 3px; }
   ul { list-style: none; }
@@ -61,7 +63,6 @@
   .skill { display: flex; gap: 8px; margin-bottom: 2.5px; }
   .skill .k { flex: 0 0 116px; font-weight: 600; color: var(--ink); font-size: 8.9pt; }
   .skill .v { flex: 1; font-size: 8.9pt; }
-  .skill .note { color: var(--mute); font-style: italic; }
 
   /* ---- projects / education ---- */
   .row { margin-bottom: 4px; break-inside: avoid; }
@@ -78,21 +79,21 @@
   <h1>Luka Khimshiashvili</h1>
   <div class="role">Full-Stack Software Engineer</div>
   <div class="contact">
-    <span>Tbilisi, Georgia</span>
+    <span>Tbilisi, Georgia (UTC+4)</span>
     <span>(+995) 591 193 540</span>
-    <span>lukakhimshiashvili4@gmail.com</span>
-    <span>luria.life</span>
-    <span>github.com/lukakh1</span>
-    <span>linkedin.com/in/lukakhimshiashvili</span>
+    <span><a href="mailto:lukakhimshiashvili4@gmail.com">lukakhimshiashvili4@gmail.com</a></span>
+    <span><a href="https://www.luria.life">luria.life</a></span>
+    <span><a href="https://github.com/lukakh1">github.com/lukakh1</a></span>
+    <span><a href="https://www.linkedin.com/in/lukakhimshiashvili">linkedin.com/in/lukakhimshiashvili</a></span>
   </div>
 </header>
 
 <section>
   <h2>Summary</h2>
-  <!-- "seven years" is the one figure here that goes stale: it is derived on the
-     site from yearsShipping() in src/shared/config/portfolio-content.ts, but this
-     file is static. Bump it each June. -->
-  <p class="summary">Full-stack engineer with seven years shipping production software, starting at fifteen. Built core surfaces of Zendocs at Ruby Labs — a browser-based PDF platform with 2.8M+ PDFs edited and 100,000+ monthly users across 40+ countries — and built, deployed and operated sTickets end to end alone. I review merge requests, write the CI that gates my own code, and have stood up a full deployment stack on AWS from scratch.</p>
+  <!-- No year count on purpose: "since 2019" never goes stale and never
+     invites a recruiter to subtract the gaps. Keep it the same phrase as the
+     site and LinkedIn. -->
+  <p class="summary">Full-stack engineer shipping production software since 2019. Built core surfaces of Zendocs at Ruby Labs (100,000+ monthly users), two live marketplaces solo at Alien Lab, and my own ticketing platform, sTickets. I work through merge requests and code review.</p>
 </section>
 
 <section>
@@ -104,10 +105,9 @@
       <div class="dates">Jun 2026 – Present · Tbilisi</div>
     </div>
     <ul>
-      <li><strong>MeetReferral</strong> (meetreferral.com) — built an affiliate and creator-marketing marketplace for Georgia and the South Caucasus, solo, on Next.js, Vercel and Supabase. Brands run campaigns, creators promote through referral links, and commissions settle against a ledger; plus auth, roles and permissions, file uploads and real-time updates.</li>
-      <li><strong>MyBusiness</strong> (mybusiness.ge) — built a marketplace for buying, selling and renting businesses in Georgia, solo, including the payment flow and the multi-tenant data model.</li>
-      <li>Wrote the GitLab CI pipelines both products run on — lint, typecheck and tests on every merge request, plus dependency scanning and secret detection — moving failures that previously surfaced at deploy time to before merge.</li>
-      <li>Maintain separate dev and prod environments with automatic deploys from Git on merge.</li>
+      <li><strong>MeetReferral</strong> (meetreferral.com) — affiliate and creator-marketing marketplace for the South Caucasus, built solo on Next.js and Supabase: campaigns, referral links, a commission ledger, roles, real-time updates; in three languages.</li>
+      <li><strong>MyBusiness</strong> (mybusiness.ge) — marketplace for selling businesses in Georgia, built solo: payments, multi-tenant data.</li>
+      <li>Wrote the GitLab CI both products ship through: lint, typecheck and tests on every merge request, plus dependency scanning and secret detection; separate dev and prod environments, deploys on merge.</li>
     </ul>
   </div>
 
@@ -116,36 +116,34 @@
       <div class="jobtitle">Software Developer — <span class="org">Ruby Labs</span></div>
       <div class="dates">Sep 2025 – Jun 2026 · Remote</div>
     </div>
-    <div class="context">Zendocs — browser-based PDF platform: <strong>2.8M+ PDFs edited, 2.7M converted, 600K forms filled</strong>; 100,000+ monthly users across 40+ countries.</div>
+    <div class="context">Zendocs — browser-based PDF platform: <strong>2.8M+ PDFs edited, 600K forms filled</strong>; 100,000+ monthly users in 40+ countries.</div>
     <ul>
-      <li>Built core product surfaces — the PDF editor, agreements wizard and reusable templates — on the Nutrient SDK (PSPDFKit).</li>
+      <li>Built core surfaces — PDF editor, agreements wizard, reusable templates — on the Nutrient SDK (PSPDFKit).</li>
       <li>Built user workspaces and debugged the end-to-end payment flow (PayNext).</li>
-      <li>Owned database architecture decisions on Payload CMS + Supabase, modeling the schema against product requirements; media storage on Cloudflare R2.</li>
-      <li>Drove SEO/GEO improvements to grow organic reach.</li>
+      <li>Owned database architecture on Payload CMS + Supabase (media on Cloudflare R2); drove SEO/GEO improvements.</li>
     </ul>
   </div>
 
   <div class="job">
     <div class="jobline">
-      <div class="jobtitle">Full-Stack Developer — <span class="org">sTickets</span></div>
-      <div class="dates">Feb 2025 – Aug 2025 · Remote</div>
+      <div class="jobtitle">Founder &amp; Full-Stack Engineer — <span class="org">sTickets</span> <span class="kind">(own product)</span></div>
+      <div class="dates">Feb 2025 – Present · Remote</div>
     </div>
-    <div class="context">NFT event ticketing platform — <strong>built, deployed and operated single-handedly</strong>.</div>
+    <div class="context">Event ticketing with resale royalties, <strong>built and run end to end</strong>; ~10 organizers, thousands of tickets sold.</div>
     <ul>
-      <li>Built the organizer dashboard (paid and free event publishing with an approval workflow), the customer marketplace and the ticket resale flow.</li>
-      <li>Integrated live payments (Fastoo) and kept the on-chain NFT ticket layer in sync with PostgreSQL.</li>
-      <li>Next.js + Express on PostgreSQL, media on AWS S3, deployed to Render and Vercel from GitLab. Live with ~10 organizers and thousands of tickets sold.</li>
-      <li>Diagnosed a production API failure across the frontend/backend boundary — a frontend request loop was tripping the rate limiter and getting the endpoint blocked — and fixed the request pattern rather than only lifting the block.</li>
+      <li>Built the organizer dashboard (paid and free events, approval workflow), the customer marketplace and the resale flow.</li>
+      <li>Integrated live payments (Fastoo) and an on-chain (NFT) ticket layer kept in sync with PostgreSQL; Next.js + Express, AWS S3, Render, Vercel.</li>
+      <li>Traced a production outage to a frontend request loop tripping the rate limiter; fixed the loop, not the limit.</li>
     </ul>
   </div>
 
   <div class="job">
     <div class="jobline">
-      <div class="jobtitle">Frontend Developer — <span class="org">OnStream</span></div>
+      <div class="jobtitle">Frontend Developer — <span class="org">OnStream</span> <span class="kind">(fixed-term contract)</span></div>
       <div class="dates">Dec 2023 – May 2024 · Remote</div>
     </div>
     <ul>
-      <li>Built the entire Angular admin dashboard for a smart-TV movie scheduling and playback platform — content upload and programming what airs on each channel and when.</li>
+      <li>Built the entire Angular admin dashboard of a smart-TV movie platform — content upload and channel scheduling.</li>
     </ul>
   </div>
 
@@ -154,51 +152,21 @@
       <div class="jobtitle">Frontend Developer — <span class="org">4TWIGGERS</span></div>
       <div class="dates">Jun 2019 – Sep 2022 · Tbilisi</div>
     </div>
-    <div class="context">Software studio building web and mobile products. First job, age 15.</div>
+    <div class="context">Software studio building web and mobile products. First job — full-time from age 15.</div>
     <ul>
-      <li>Shipped three production applications: Pravis Testebi (driver's-license exam prep, React Native), Spotlight (maps app with a preference-learning recommendation engine) and RealRemote (remote-jobs platform shipped as web and mobile from a single React Native Web codebase).</li>
+      <li>Shipped Pravis Testebi (driver's-license exam prep, React Native), Spotlight (maps app with a preference-learning recommender) and RealRemote (remote-jobs platform, web and mobile from one React Native Web codebase).</li>
       <li>Built D3.js data visualizations and casino-data integration for SlotStats, a gambling-analytics product.</li>
-      <li><strong>Burq</strong> (client placement, Mar 2021 – Feb 2022) — owned the React frontend of a delivery company's customer-facing app: data fetching, filtering, maps and core UI.</li>
+      <li><strong>Burq</strong> (client placement, Mar 2021 – Feb 2022) — owned the React frontend of a delivery company's customer app: data fetching, filtering, maps and core UI.</li>
     </ul>
   </div>
 </section>
 
 <section>
   <h2>Technical Skills</h2>
-  <div class="skill"><div class="k">Languages</div><div class="v">TypeScript, JavaScript, SQL</div></div>
-  <div class="skill"><div class="k">Frontend</div><div class="v">Next.js, React, React Native, Angular, Expo</div></div>
-  <div class="skill"><div class="k">Backend</div><div class="v">Node.js, NestJS, Express.js, REST APIs</div></div>
-  <div class="skill"><div class="k">Databases</div><div class="v">PostgreSQL, MySQL, Supabase, MongoDB, Firebase, Payload CMS</div></div>
-  <div class="skill"><div class="k">Testing</div><div class="v">Playwright (frontend), Jest &amp; Vitest (backend)</div></div>
-  <div class="skill"><div class="k">CI/CD &amp; Deployment</div><div class="v">GitLab CI/CD, Docker, Git, Vercel, Render — pipelines with lint, typecheck, tests, dependency scanning and secret detection</div></div>
-  <div class="skill"><div class="k">Infrastructure</div><div class="v">AWS EC2, RDS, S3, CloudFront · nginx · load balancing · Memcached · Linux (Ubuntu) <span class="note">— see Projects</span></div></div>
-  <div class="skill"><div class="k">Monitoring</div><div class="v">Sentry, Mixpanel, PostHog</div></div>
-  <div class="skill"><div class="k">Tools</div><div class="v">Nutrient SDK (PSPDFKit), Cloudflare R2, Postman, Xcode, Android Studio</div></div>
-</section>
-
-<section>
-  <h2>Projects</h2>
-  <div class="row">
-    <div class="rowhead">
-      <div class="rowtitle">AWS deployment stack</div>
-      <div class="dates">KIU coursework, 2025–26</div>
-    </div>
-    <div class="rowbody">Set up and ran the full deployment stack for a coursework application from scratch: EC2 on Ubuntu, nginx as reverse proxy, a load balancer across instances, CloudFront, RDS MySQL and Memcached, containerized with Docker. In use by students and faculty across the academic year.</div>
-  </div>
-  <div class="row">
-    <div class="rowhead">
-      <div class="rowtitle">Kiketi School — kiketischool.ge</div>
-      <div class="dates">Live</div>
-    </div>
-    <div class="rowbody">Built and shipped a live production website for a school. Payload CMS + Supabase, media on Vercel Blob.</div>
-  </div>
-  <div class="row">
-    <div class="rowhead">
-      <div class="rowtitle">AI Code Reviewer</div>
-      <div class="dates">TypeScript</div>
-    </div>
-    <div class="rowbody">A tool that analyzes submitted code and returns structured review feedback. Built for a university Software Engineering course.</div>
-  </div>
+  <div class="skill"><div class="k">Frontend</div><div class="v">TypeScript, JavaScript · React, Next.js, React Native, Expo, Angular, D3.js</div></div>
+  <div class="skill"><div class="k">Backend &amp; data</div><div class="v">Node.js, Express, NestJS · SQL, PostgreSQL, Supabase, MySQL, MongoDB, Firebase, Payload CMS</div></div>
+  <div class="skill"><div class="k">Testing &amp; delivery</div><div class="v">Playwright, Jest, Vitest · GitLab CI/CD, Docker, Vercel, Render</div></div>
+  <div class="skill"><div class="k">Cloud &amp; monitoring</div><div class="v">AWS (EC2, RDS, S3, CloudFront), nginx, Cloudflare R2 · Sentry, PostHog, Mixpanel</div></div>
 </section>
 
 <section>
@@ -206,16 +174,16 @@
   <div class="row">
     <div class="rowhead">
       <div class="rowtitle">Kutaisi International University — B.Sc. Computer Science</div>
-      <div class="dates">Sep 2022 – Jun 2026</div>
+      <div class="dates">Sep 2022 – Jun 2027 (expected)</div>
     </div>
-    <div class="rowbody"><strong>Full tuition scholarship</strong>, earned on national exam results. Coursework: Algorithms &amp; Data Structures, Software Engineering (theory and practical), Databases &amp; PostgreSQL, Operating Systems &amp; Systems Programming, Computer Architecture, Theory of Computation, DevOps Engineering, Backend Programming with JavaScript, Discrete Structures, Linear Algebra.</div>
+    <div class="rowbody"><strong>Full tuition scholarship</strong>, earned on national exam results. For DevOps coursework, set up and ran an AWS stack from scratch — EC2, nginx, load balancer, CloudFront, RDS, Memcached, Docker — used by students and faculty for a year.</div>
   </div>
   <div class="row">
     <div class="rowhead">
       <div class="rowtitle">Komarovi Physics &amp; Mathematics School (Public School N199) — High School Diploma</div>
       <div class="dates">2016 – 2022</div>
     </div>
-    <div class="rowbody"><strong>Mathematics &amp; Physics</strong> stream. One of Georgia's most selective public schools, entry by examination; ten mathematics and physics examinations a year. Results translated directly into a full university scholarship.</div>
+    <div class="rowbody"><strong>Mathematics &amp; Physics</strong> stream at one of Georgia's most selective schools; worked full-time from 2019, attending for exams.</div>
   </div>
 </section>
 

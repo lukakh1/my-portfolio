@@ -34,9 +34,11 @@ export function PortfolioHomePage() {
       {/* tabIndex -1 so the skip link can actually move focus here. */}
       <main id="top" tabIndex={-1}>
         <PortfolioHero />
-        <PortfolioStatement />
+        {/* Work directly under the hero: a recruiter skimming for thirty
+            seconds should reach a job title before the statement band. */}
         <PortfolioExperience />
         <PortfolioProjects />
+        <PortfolioStatement />
         <PortfolioSkills />
         <PortfolioShipping />
         <PortfolioAbout />

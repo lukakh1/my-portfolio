@@ -1,4 +1,4 @@
-import { profileRows, yearsShippingWord } from "@/shared/config/portfolio-content";
+import { profileRows } from "@/shared/config/portfolio-content";
 import { SectionHead } from "@/shared/ui/SectionHead";
 
 export function PortfolioAbout() {
@@ -32,20 +32,18 @@ export function PortfolioAbout() {
 
           <div className="ab-story">
             <p className="ab-lead" data-reveal="fade-up">
-              I&apos;m a full-stack software engineer with{" "}
-              <span className="h-accent">
-                {yearsShippingWord()} years of professional experience
-              </span>
-              . I started at 15, writing React Native apps for a studio in
-              Tbilisi, and haven&apos;t stopped shipping since.
+              I&apos;m a full-stack software engineer,{" "}
+              <span className="h-accent">shipping production code since 2019</span>
+              . I started full-time at 15, writing React Native apps for a
+              studio in Tbilisi, and haven&apos;t stopped since.
             </p>
             <p data-reveal="fade-up">
               Most of my work is in the JavaScript ecosystem: Next.js and React
               on the front, Node with Express or NestJS behind it, PostgreSQL
               underneath. I&apos;ve built the core surfaces of a browser-based
-              PDF platform used by 100,000 people a month, an NFT ticketing
-              marketplace end to end, the admin tooling for a smart-TV network,
-              and a handful of mobile apps.
+              PDF platform used by 100,000 people a month, my own ticketing
+              marketplace end to end (still running), the admin tooling for a
+              smart-TV network, and a handful of mobile apps.
             </p>
             <p data-reveal="fade-up">
               I work the way a team works — merge requests both ways, reviewing
@@ -65,10 +63,10 @@ export function PortfolioAbout() {
               system.
             </p>
             <p data-reveal="fade-up">
-              I studied Computer Science at{" "}
+              I&apos;m finishing a Computer Science degree at{" "}
               <strong>Kutaisi International University</strong> on a full
-              scholarship, finishing in 2026, alongside the day job rather than
-              instead of it. I&apos;m currently at <strong>Alien Lab</strong>,
+              scholarship — expected June 2027 — alongside the day job rather
+              than instead of it. I&apos;m currently at <strong>Alien Lab</strong>,
               where I&apos;ve built two of the company&apos;s products on my own.
             </p>
           </div>

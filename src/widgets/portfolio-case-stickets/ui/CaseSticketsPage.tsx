@@ -78,7 +78,7 @@ export function CaseSticketsPage() {
               </a>
             </nav>
             <p className="sec-index t-mono" data-reveal="fade-up">
-              <span>Case study · Feb — Aug 2025</span>
+              <span>Case study · Feb 2025 — present</span>
             </p>
             <h1 className="cs-h1" data-reveal="lines" data-delay="1">
               An event ticket you can&apos;t counterfeit, resell in the dark, or
@@ -86,16 +86,16 @@ export function CaseSticketsPage() {
             </h1>
             <div className="cs-intro grid">
               <p className="cs-lede body-lg" data-reveal="fade-up" data-delay="2">
-                sTickets is an NFT-based event ticketing platform for the Georgian
-                market. I built it end to end — frontend, API, database and the
-                on-chain ticket layer — then deployed it and kept it running. It
-                went live with around ten organizers and sold thousands of
-                tickets.
+                sTickets is my own event ticketing platform for the Georgian
+                market, with tickets issued on-chain as NFTs. I built it end to
+                end — frontend, API, database and the on-chain ticket layer —
+                deployed it, and still run it. It is live with around ten
+                organizers and has sold thousands of tickets.
               </p>
               <dl className="cs-facts" data-reveal="fade-up" data-delay="3">
                 <div>
                   <dt className="t-mono fg-2">Role</dt>
-                  <dd>Sole developer</dd>
+                  <dd>Founder, sole developer</dd>
                 </div>
                 <div>
                   <dt className="t-mono fg-2">Scope</dt>

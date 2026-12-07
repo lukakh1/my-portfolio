@@ -13,14 +13,14 @@ export function PortfolioEducation() {
               Theory and <em>practice,</em> side by side.
             </>
           }
-          sub="A CS degree earned alongside the day job — and where the infrastructure work happened."
+          sub="A CS degree I'm finishing alongside the day job — and where the infrastructure work happened."
         />
 
         <article className="edu-row grid" data-reveal="fade-up">
           <span className="edu-rule rule" data-reveal="rule" aria-hidden />
           <div className="edu-head">
             <p className="edu-labels t-mono">
-              <span className="edu-label--strong">Graduated 2026</span>
+              <span className="edu-label--strong">Expected June 2027</span>
               <span>B.Sc. Computer Science</span>
             </p>
             <h3 className="edu-school h3">Kutaisi International University</h3>
@@ -83,9 +83,10 @@ export function PortfolioEducation() {
             </p>
             <p>
               I took my first developer job in 2019, three years before
-              finishing here, and worked through the rest of school. The
-              national exams at the end of it covered my university tuition
-              in full.
+              finishing here, and worked full-time through the rest of
+              school — attending for exams and when attendance was required.
+              The national exams at the end of it covered my university
+              tuition in full.
             </p>
             <div className="edu-courses">
               <p className="t-mono fg-2">Focus</p>

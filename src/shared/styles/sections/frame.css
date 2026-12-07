@@ -39,12 +39,21 @@
   pointer-events: auto;
 }
 
-/* wordmark */
+/* wordmark — the one frame control that had no surface of its own, so the
+   display type scrolling underneath printed straight through it
+   ("KHIMSHIASHVILI" over "PRODUCTS ON MY OWN"). A solid chip, in the same
+   language as the bottom chips, keeps it legible over every section. */
 .frame-mark {
   display: flex;
   flex-direction: column;
   line-height: 0.86;
-  padding: 2px 0;
+  padding: 5px 10px 6px;
+  background-color: var(--t-bg);
+  border: 1px solid var(--t-line);
+  border-radius: 6px;
+  transition:
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
 }
 
 .frame-mark-first {
@@ -206,6 +215,12 @@ html[data-theme="dark"] .theme-ico-half {
     transition:
       color 0.4s var(--ease),
       background-color 0.4s var(--ease);
+  }
+  /* the bar itself is the surface here */
+  .frame-mark {
+    padding: 2px 0;
+    background: none;
+    border: 0;
   }
   .frame-mark-first {
     font-size: 19px;

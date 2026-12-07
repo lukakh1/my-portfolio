@@ -94,7 +94,7 @@ export function PortfolioHero() {
         </p>
         <ul className="hero-meta t-mono" data-reveal="fade-up" data-delay="1">
           <li>Tbilisi, Georgia · UTC+4</li>
-          <li>B.Sc. Computer Science, 2026</li>
+          <li>B.Sc. Computer Science, exp. 2027</li>
           <li>Remote-first</li>
         </ul>
       </div>

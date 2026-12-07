@@ -1,38 +1,35 @@
 /** Static portfolio copy and links — single source for widgets */
 
 /**
- * Years shipping professionally, derived rather than hardcoded — the number
- * was stale in five places at once before this existed.
+ * Years of professional work, counted from the months actually worked — not
+ * from the first start date. A calendar count from June 2019 included the
+ * gaps between roles (Oct 2022 – Nov 2023, Jun 2024 – Jan 2025) and
+ * overstated the figure by about two years; recruiters check the dates.
  *
- * Anchored to the month of the first job (4TWIGGERS, June 2019), not just the
- * year: a plain `getFullYear() - 2019` would claim eight years on 1 Jan 2027
- * while the true figure was still seven and a half.
+ * 62 months worked through May 2026: 4TWIGGERS 40 (Jun 2019 – Sep 2022),
+ * OnStream 6, sTickets 7 (Feb – Aug 2025), Ruby Labs 9 (Sep 2025 – May 2026).
+ * From June 2026 the current role adds a month per month.
  *
- * Note this evaluates at build time on a statically rendered page, so it
- * refreshes on deploy rather than on the anniversary itself.
+ * Prose says "since 2019" instead of a number; this only feeds the stats.
+ * Evaluates at build time on a statically rendered page, so it refreshes on
+ * deploy.
  */
-const CAREER_START_UTC = Date.UTC(2019, 5, 1);
-const MS_PER_YEAR = 31_556_952_000;
+const MONTHS_WORKED_THROUGH_MAY_2026 = 62;
+
+const monthsSinceJune2026 = () => {
+  const now = new Date();
+  return (now.getUTCFullYear() - 2026) * 12 + (now.getUTCMonth() - 5) + 1;
+};
 
 export const yearsShipping = () =>
-  Math.floor((Date.now() - CAREER_START_UTC) / MS_PER_YEAR);
-
-const NUMBER_WORDS = [
-  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
-  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
-];
-
-/** Same number, spelled out — prose reads badly with a numeral mid-sentence. */
-export const yearsShippingWord = () =>
-  NUMBER_WORDS[yearsShipping()] ?? String(yearsShipping());
+  Math.floor((MONTHS_WORKED_THROUGH_MAY_2026 + monthsSinceJune2026()) / 12);
 
 export const contactEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "lukakhimshiashvili4@gmail.com";
 
 export const urls = {
   github: "https://github.com/lukakh1",
-  linkedin:
-    "https://www.linkedin.com/in/luka-khimshiashvili-57283224b",
+  linkedin: "https://www.linkedin.com/in/lukakhimshiashvili",
   mailto: `mailto:${contactEmail}`,
   tel: "tel:+995591193540",
 } as const;
@@ -53,9 +50,9 @@ export const navLinks: NavLink[] = [
 /** Every top-level section in render order; drives the frame's section index. */
 export const sectionIds = [
   "hero",
-  "statement",
   "experience",
   "projects",
+  "statement",
   "skills",
   "shipping",
   "about",
@@ -82,16 +79,16 @@ export const stats = [
     suffix: "+",
     label: "Years writing code professionally",
   },
-  { value: 6, suffix: "", label: "Companies & teams" },
+  { value: 100, suffix: "k+", label: "Monthly users on Zendocs" },
   { value: 10, suffix: "+", label: "Apps & platforms shipped" },
 ] as const;
 
 export const profileRows: { key: string; value: string }[] = [
   { key: "Role", value: "Full-Stack Engineer" },
   { key: "Experience", value: `${yearsShipping()}+ years` },
-  { key: "Started", value: "2019, age 15" },
-  { key: "Now", value: "Alien Lab" },
-  { key: "Degree", value: "B.Sc. CS, KIU" },
+  { key: "Started", value: "2019, full-time at 15" },
+  { key: "Now", value: "Alien Lab · sTickets" },
+  { key: "Degree", value: "B.Sc. CS, KIU · exp. 2027" },
   { key: "Languages", value: "EN · KA" },
   { key: "Time zone", value: "UTC+4" },
 ];
@@ -173,10 +170,11 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "stickets",
-    date: "Feb 2025 — Aug 2025",
-    title: "Full-Stack Developer",
+    badge: "Own product",
+    date: "Feb 2025 — Present",
+    title: "Founder & Full-Stack Engineer",
     companyAccent: "sTickets",
-    companySuffix: " · NFT event ticketing",
+    companySuffix: " · Event ticketing · stickets.ge",
     bullets: [
       "Built the organizer dashboard (paid and free event publishing with an approval workflow), the customer marketplace, and a ticket resale flow.",
       "Integrated live payments (Fastoo) and kept the on-chain NFT ticket layer in sync with PostgreSQL.",
@@ -187,13 +185,13 @@ export const experience: ExperienceEntry[] = [
       name: "sTickets",
       url: "https://stickets.ge",
       blurb:
-        "An NFT-based event ticketing platform built end to end — an organizer dashboard with an approval workflow, a customer marketplace, a ticket resale flow, live payments (Fastoo), and an on-chain ticket layer kept in sync with PostgreSQL. I built it, deployed it, and kept it running.",
+        "My own event ticketing platform, built end to end — an organizer dashboard with an approval workflow, a customer marketplace, a ticket resale flow, live payments (Fastoo), and an on-chain (NFT) ticket layer kept in sync with PostgreSQL. I built it, deployed it, and still run it.",
       images: ["/products/stickets-1.jpg", "/products/stickets-2.jpg"],
     },
   },
   {
     id: "onstream",
-    date: "Dec 2023 — May 2024",
+    date: "Dec 2023 — May 2024 · Fixed-term contract",
     title: "Frontend Developer",
     companyAccent: "OnStream",
     companySuffix: " · Smart-TV movie platform",
@@ -228,7 +226,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "4twiggers",
-    date: "Jun 2019 — Sep 2022 · Where it started, age 15",
+    date: "Jun 2019 — Sep 2022 · Full-time from age 15",
     title: "Frontend Developer",
     companyAccent: "4TWIGGERS",
     companySuffix: " · Software studio · Tbilisi, Georgia",
@@ -239,7 +237,7 @@ export const experience: ExperienceEntry[] = [
     product: {
       name: "4TWIGGERS",
       blurb:
-        "The software studio where it started, at 15. Three production apps shipped from here — Pravis Testebi (driver's-license exam prep, React Native), Spotlight (a maps app with a preference-learning recommender) and RealRemote (a remote-jobs platform shipped as web and mobile from one React Native Web codebase) — plus D3.js data visualizations for SlotStats, and the Burq placement.",
+        "The software studio where it started, full-time at 15, going to school only for exams and when attendance was required. Three production apps shipped from here — Pravis Testebi (driver's-license exam prep, React Native), Spotlight (a maps app with a preference-learning recommender) and RealRemote (a remote-jobs platform shipped as web and mobile from one React Native Web codebase) — plus D3.js data visualizations for SlotStats, and the Burq placement.",
       images: ["/products/4twiggers-1.jpg"],
     },
   },
@@ -415,18 +413,18 @@ export const projects: ProjectItem[] = [
   },
   {
     href: "/work/stickets",
-    tag: "Case study · Built, deployed & run solo",
+    tag: "Case study · Own product · Live",
     title: "sTickets",
     description:
-      "An NFT event ticketing platform I built end to end and operated myself — organizer dashboard, marketplace, resale with a 5% organizer royalty, one-time admission QR, and an on-chain ticket layer synced to Postgres. Read how it works →",
+      "My own event ticketing platform, built end to end and still running — organizer dashboard, marketplace, resale with a 5% organizer royalty, one-time admission QR, and an on-chain ticket layer synced to Postgres. Read how it works →",
     pills: ["Next.js", "Express", "PostgreSQL"],
   },
   {
     href: "https://kiketischool.ge",
-    tag: "Side project · Live",
+    tag: "For a school · Live",
     title: "Kiketi School",
     description:
-      "A website I built and shipped for Kiketi School — a real production site, live and in active use. Payload CMS + Supabase, media on Vercel Blob.",
+      "The live website of Kiketi School, built on Payload CMS with a block-based page builder — whole pages are assembled from the admin. Supabase underneath, media on Vercel Blob.",
     pills: ["Payload CMS", "Supabase", "Production"],
   },
   {
@@ -437,7 +435,8 @@ export const projects: ProjectItem[] = [
     pills: ["EC2", "nginx", "Load balancer", "RDS"],
   },
   {
-    href: "https://github.com/lukakh1",
+    // No public repo exists for this one; a link to the profile root promised
+    // a repo and delivered a list of unrelated ones, so the card stays unlinked.
     tag: "University · TypeScript",
     title: "AI Code Reviewer",
     description:
