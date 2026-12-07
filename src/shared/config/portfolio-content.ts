@@ -50,9 +50,9 @@ export const navLinks: NavLink[] = [
 /** Every top-level section in render order; drives the frame's section index. */
 export const sectionIds = [
   "hero",
-  "statement",
   "experience",
   "projects",
+  "statement",
   "skills",
   "shipping",
   "about",
