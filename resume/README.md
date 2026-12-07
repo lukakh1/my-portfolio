@@ -30,6 +30,17 @@ import("playwright").then(async ({ chromium }) => {
 If you print from Chrome by hand instead, open **More settings** and turn
 **Headers and footers** OFF before saving.
 
+## Facts that must read the same here, on the site and on LinkedIn
+
+- Degree: B.Sc. Computer Science, KIU — **expected June 2027**
+- Experience: "since 2019" in prose; no year count (the site's stat derives
+  it from months actually worked)
+- 4TWIGGERS: full-time from age 15; Burq is a client placement inside it
+- sTickets: own product, Feb 2025 – present
+- OnStream: fixed-term contract
+
+Keep it to one page: `pdfinfo public/resume.pdf | grep Pages` should print 1.
+
 ## Contact line
 
 Both links are live and current: `luria.life` (the portfolio, served from Vercel)
