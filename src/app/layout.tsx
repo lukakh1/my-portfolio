@@ -3,7 +3,6 @@ import { Archivo, Bodoni_Moda, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import { bootScript } from "@/features/theme";
-import { yearsShippingWord } from "@/shared/config/portfolio-content";
 
 import "lenis/dist/lenis.css";
 import "@/shared/styles/index.css";
@@ -36,10 +35,8 @@ const mono = JetBrains_Mono({
 
 const SITE_URL = "https://www.luria.life";
 const TITLE = "Luka Khimshiashvili — Full-Stack Software Engineer";
-const YEARS = yearsShippingWord();
-const YEARS_TITLE_CASE = YEARS.charAt(0).toUpperCase() + YEARS.slice(1);
 const DESCRIPTION =
-  `Luka Khimshiashvili — Full-Stack Software Engineer. Next.js, React, React Native, Node and PostgreSQL, shipped through GitLab CI and Docker. ${YEARS_TITLE_CASE} years building production software, currently at Alien Lab.`;
+  "Luka Khimshiashvili — Full-Stack Software Engineer. Next.js, React, React Native, Node and PostgreSQL, shipped through GitLab CI and Docker. Building production software since 2019, currently at Alien Lab.";
 
 /**
  * metadataBase + openGraph are load-bearing, not decoration: without any OG
